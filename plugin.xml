@@ -1,56 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<plugin id="cordova-plugin-hce-ndef" version="1.0.0" xmlns="http://apache.org/cordova/ns/plugins/1.0">
+<plugin id="cordova-plugin-hce-ndef"
+        version="1.0.0"
+        xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android">
  
-  <name>cordova-plugin-hce-ndef</name>
-<description>HCE NDEF Type-4 Tag Emulation (URL/Text)</description>
-<license>MIT</license>
+    <name>HceNdefPlugin</name>
  
-  <engines>
-<engine name="cordova" version=">=7.0.0" />
-</engines>
- 
-  <!-- AID for HCE routing -->
-<variable name="AID_FILTER" value="F00102030405" />
- 
-  <!-- JS interface -->
-<js-module src="www/hce-ndef.js" name="HceNdef">
+    <!-- JS interface -->
+<js-module src="www/hce-ndef.js" name="HceNdefPlugin">
 <clobbers target="hceNdef" />
 </js-module>
  
-  <!-- ANDROID SECTION -->
-<platform name="android">
+    <platform name="android">
  
-    <!-- Register HCE Android Service -->
-<config-file parent="/manifest/application" target="AndroidManifest.xml">
+        <!-- Link Cordova feature to Java class -->
+<config-file target="config.xml" parent="/*">
+<feature name="HceNdefPlugin">
+<param name="android-package" value="com.outsystems.hce.HceNdefPlugin" />
+</feature>
+</config-file>
+ 
+        <!-- Register HCE service -->
+<config-file target="AndroidManifest.xml" parent="/manifest/application">
 <service
-        android:name="com.outsystems.hce.HceNdefService"
-        android:exported="true"
-        android:permission="android.permission.BIND_NFC_SERVICE">
- 
-        <intent-filter>
-<action android:name="android.nfc.cardemulation.ACTION_HOST_APDU_SERVICE" />
+                android:name="com.outsystems.hce.HceNdefService"
+                android:exported="true"
+                android:enabled="true">
+<intent-filter>
+<action android:name="android.nfc.cardemulation.action.HOST_APDU_SERVICE" />
 </intent-filter>
- 
-        <meta-data
-          android:name="android.nfc.cardemulation.host_apdu_service"
-          android:resource="@xml/apduservice" />
+<meta-data
+                    android:name="android.nfc.cardemulation.host_apdu_service"
+                    android:resource="@xml/apduservice" />
 </service>
 </config-file>
  
-    <!-- REQUIRED: Cordova plugin entry mapping -->
-<feature name="HceNdefPlugin">
-<param name="android-package" value="com.outsystems.hce.HceNdefPlugin" />
-<param name="onload" value="true" />
-</feature>
- 
-    <!-- Java files -->
+        <!-- Java classes -->
 <source-file src="src/android/java/com/outsystems/hce/HceNdefPlugin.java" target-dir="src/com/outsystems/hce" />
 <source-file src="src/android/java/com/outsystems/hce/HceNdefService.java" target-dir="src/com/outsystems/hce" />
  
-    <!-- XML resources -->
+        <!-- XML resources -->
 <resource-file src="src/android/res/xml/apduservice.xml" target="res/xml/apduservice.xml" />
 <resource-file src="src/android/res/values/hce_strings.xml" target="res/values/hce_strings.xml" />
  
-  </platform>
+    </platform>
  
 </plugin>
